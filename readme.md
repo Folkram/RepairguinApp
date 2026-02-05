@@ -1,0 +1,1 @@
+![Entity Relationship Diagram](docs/er-diagram.svg)
