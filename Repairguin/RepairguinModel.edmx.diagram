@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a7258aa692474058954a8ae7b277080c" Name="Diagram1">
+        <EntityTypeShape EntityType="RepairguinModel.Clients" Width="1.5" PointX="3" PointY="13.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.Estimates" Width="1.5" PointX="5.25" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.LegalClients" Width="1.5" PointX="5.25" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.MaterialExpenses" Width="1.5" PointX="12.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.Materials" Width="1.5" PointX="10.5" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.OrderItemStatuses" Width="1.5" PointX="5.25" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.Orders" Width="1.5" PointX="5.25" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.OrderVolumes" Width="1.5" PointX="7.5" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.PaymentMethods" Width="1.5" PointX="5.25" PointY="25.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.Payments" Width="1.5" PointX="7.5" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.PaymentStatuses" Width="1.5" PointX="5.25" PointY="28.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.PhysicalClients" Width="1.5" PointX="5.25" PointY="21.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.Professions" Width="1.5" PointX="3" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.Roles" Width="1.5" PointX="0.75" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.Team" Width="1.5" PointX="10.5" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.Users" Width="1.5" PointX="3" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.Workers" Width="1.5" PointX="5.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.WorkerStatuses" Width="1.5" PointX="8.25" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairguinModel.WorkerStatusHistory" Width="1.5" PointX="10.5" PointY="1.375" IsExpanded="true" />
+        <AssociationConnector Association="RepairguinModel.FK__LegalClie__Clien__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__Orders__ClientId__787EE5A0" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__PhysicalC__Clien__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__OrderVolu__Estim__04E4BC85" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__MaterialE__Mater__0C85DE4D" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__MaterialE__Order__0B91BA14" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__OrderVolu__Statu__05D8E0BE" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__OrderVolu__Order__03F0984C" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__Payments__OrderI__114A936A" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__Team__OrderId__7E37BEF6" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__OrderVolu__Assig__06CD04F7" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__Payments__Method__1332DBDC" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__Payments__Status__123EB7A3" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__Workers__Profess__59FA5E80" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__Users__RoleId__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__Team__WorkerId__7F2BE32F" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__Workers__UserId__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__WorkerSta__Edite__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__WorkerSta__Worke__5FB337D6" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairguinModel.FK__WorkerSta__Statu__60A75C0F" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
