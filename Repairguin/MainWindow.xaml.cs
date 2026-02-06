@@ -24,5 +24,17 @@ namespace Repairguin
         {
             InitializeComponent();
         }
+
+        private void ExitBtn_Click(object sender, RoutedEventArgs e)
+        {
+            this.Opacity = 0.5;
+            ConfirmCloseWindow confirm = new ConfirmCloseWindow();
+            confirm.Owner = this; // binding to current window
+
+            if (confirm.ShowDialog() == true) 
+                this.Close();
+            else 
+                this.Opacity = 1.0;
+        }
     }
 }
