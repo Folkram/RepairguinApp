@@ -15,11 +15,21 @@ namespace Repairguin
     
     public partial class RepairguinEntities : DbContext
     {
+        public static RepairguinEntities _context; // current db context
+
         public RepairguinEntities()
             : base("name=RepairguinEntities")
         {
         }
-    
+
+        public static RepairguinEntities GetContext() // method for get bd context
+        {
+            if (_context == null) // create new context if context is null
+                _context = new RepairguinEntities();
+
+            return _context;
+        }
+
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             throw new UnintentionalCodeFirstException();
