@@ -20,6 +20,7 @@
 
         <Grid x:Name="Header" Grid.ColumnSpan="3"/>
         <TextBlock Text="Repairguin" Grid.Column="1"/>
+        <Button Style="{StaticResource MaterialDesignFlatButton}"/>
 
         <!--display pages-->
         <Grid x:Name="MainFrame" Grid.ColumnSpan="3" Grid.Row="1"/>
