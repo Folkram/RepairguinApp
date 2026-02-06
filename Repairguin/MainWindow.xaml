@@ -6,7 +6,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Repairguin"
         mc:Ignorable="d"
-        Title="MainWindow" Height="800" Width="800" MinHeight="500" MinWidth="600">
+        Title="MainWindow" Height="800" Width="1000" MinHeight="400" MinWidth="500">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
@@ -15,29 +15,32 @@
         </Grid.RowDefinitions>
 
         <!--Header-->
-        <materialDesign:ColorZone Mode="PrimaryMid"  VerticalAlignment="Stretch" Grid.ColumnSpan="3">
+        <materialDesign:Card UniformCornerRadius="10" Background="OrangeRed" materialDesign:ShadowAssist.Darken="True" materialDesign:ElevationAssist.Elevation="Dp5" Margin="0, -10, 0, 0" Padding="0, 10, 0, 0">
             <DockPanel>
-                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" Margin="0,10,0,10">
-                    <materialDesign:PackIcon Kind="Tools" Foreground="White" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" MinWidth="75" MinHeight="75" Margin="10,0,0,0"/>
-                    <TextBlock Text="Reapairguin" Style="{StaticResource MaterialDesignHeadline2TextBlock}" FontWeight="DemiBold" Foreground="White" Margin="20,0,0,10" VerticalAlignment="Top"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                    <materialDesign:PackIcon Kind="Tools" Foreground="White" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" MinWidth="50" MinHeight="50" Margin="10,0,0,0"/>
+                    <TextBlock Text="Repairguin" Style="{StaticResource MaterialDesignHeadline3TextBlock}" FontWeight="DemiBold" Foreground="White" Margin="20,0,0,10" VerticalAlignment="Top"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
-                    <Button Height="75" Width="75" Style="{StaticResource MaterialDesignFlatButton}" Padding="0" Margin="0,0,10,0">
+                    <Button x:Name="ReturnBtn" Height="50" Width="50" Style="{StaticResource MaterialDesignFlatButton}" Padding="0" Margin="0,0,5,0" ToolTip="Назад">
                         <materialDesign:PackIcon Kind="ArrowBackCircle" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center" Width="50" Height="50"/>
+                    </Button>
+                    <Button x:Name="ExitBtn" Height="50" Width="50" Style="{StaticResource MaterialDesignFlatButton}" Padding="0" Margin="5,0,20,0" ToolTip="Выход">
+                        <materialDesign:PackIcon Kind="ExitToApp" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center" Width="50" Height="50"/>
                     </Button>
                 </StackPanel>
             </DockPanel>
-        </materialDesign:ColorZone>
+        </materialDesign:Card>
         
         <!--MainFrame for displaying pages-->
         <Frame x:Name="MainFrame" Grid.Row="1"/>
 
         <!--Footer-->
-        <materialDesign:ColorZone Mode="PrimaryDark" Grid.Row="2" VerticalAlignment="Stretch">
+        <materialDesign:Card UniformCornerRadius="10" Margin="0, 0, 0, -10" Padding="0, 0, 0, 10" Grid.Row="2" Background="Coral">
             <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Repairguin 2026" Style="{StaticResource MaterialDesignHeadline6TextBlock}" Grid.Row="2" Margin="10"/>
+                <TextBlock Text="Repairguin 2026" Style="{StaticResource MaterialDesignHeadline6TextBlock}" Foreground="White" Margin="10, 5, 0, 5"/>
             </StackPanel>
-        </materialDesign:ColorZone>
+        </materialDesign:Card>
     </Grid>
 </Window>
