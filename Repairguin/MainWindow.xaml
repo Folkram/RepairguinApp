@@ -7,6 +7,24 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.5*"/>
+            <ColumnDefinition Width="8*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1.5*"/>
+            <RowDefinition Height="7*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="Header" Grid.ColumnSpan="3"/>
+        <TextBlock Text="Repairguin" Grid.Column="1"/>
+
+        <!--display pages-->
+        <Grid x:Name="MainFrame" Grid.ColumnSpan="3" Grid.Row="1"/>
+
+        <Grid x:Name="Footer" Grid.ColumnSpan="3" Grid.Row="2"/>
+        <TextBlock Text="Repairguin 2026" Grid.Row="2"/>
     </Grid>
 </Window>
