@@ -19,10 +19,25 @@ namespace Repairguin
     /// </summary>
     public partial class ConfirmCloseWindow : Window
     {
-        public ConfirmCloseWindow() => InitializeComponent();
+        public ConfirmCloseWindow()
+        {
+            InitializeComponent();
+        }
 
-        private void Cancel_Click(object sender, RoutedEventArgs e) => DialogResult = false;
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = false;
+        }
 
-        private void Confirm_Click(object sender, RoutedEventArgs e) => DialogResult = true;
+        private void Confirm_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = true;
+        }
+
+        private void Card_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton == MouseButton.Left)
+                this.DragMove();
+        }
     }
 }
