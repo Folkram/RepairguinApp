@@ -23,6 +23,9 @@ namespace Repairguin
         public MainWindow()
         {
             InitializeComponent();
+            Manager.MainFrame = MainFrame;
+            Manager.ReturnBtn = ReturnBtn;
+            ReturnBtn.Visibility = Visibility.Hidden;
         }
 
         private void ExitBtn_Click(object sender, RoutedEventArgs e)
@@ -35,6 +38,19 @@ namespace Repairguin
                 this.Close();
             else 
                 this.Opacity = 1.0;
+        }
+
+        private void ReturnBtn_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.GoBack();
+        }
+
+        private void MainFrame_Navigated(object sender, NavigationEventArgs e)
+        {
+            if (MainFrame.CanGoBack)
+                ReturnBtn.Visibility = Visibility.Visible;
+            else
+                ReturnBtn.Visibility = Visibility.Hidden;
         }
     }
 }

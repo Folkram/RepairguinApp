@@ -23,7 +23,7 @@
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
-                    <Button x:Name="ReturnBtn" Height="50" Width="50" Style="{StaticResource MaterialDesignFlatButton}" Padding="0" Margin="0,0,5,0" ToolTip="Назад">
+                    <Button x:Name="ReturnBtn" Height="50" Width="50" Style="{StaticResource MaterialDesignFlatButton}" Padding="0" Margin="0,0,5,0" ToolTip="Назад" Click="ReturnBtn_Click">
                         <materialDesign:PackIcon Kind="ArrowBackCircle" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center" Width="50" Height="50"/>
                     </Button>
                     <Button x:Name="ExitBtn" Height="50" Width="50" Style="{StaticResource MaterialDesignFlatButton}" Padding="0" Margin="5,0,20,0" ToolTip="Выход" Click="ExitBtn_Click" IsCancel="True">
@@ -34,7 +34,7 @@
         </materialDesign:Card>
         
         <!--MainFrame for displaying pages-->
-        <Frame x:Name="MainFrame" Grid.Row="1"/>
+        <Frame x:Name="MainFrame" Grid.Row="1" Navigated="MainFrame_Navigated"/>
 
         <!--Footer-->
         <materialDesign:Card UniformCornerRadius="10" Margin="0, 0, 0, -10" Padding="0, 0, 0, 10" Grid.Row="2" Background="Coral">
