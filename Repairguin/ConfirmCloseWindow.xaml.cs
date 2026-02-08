@@ -19,9 +19,27 @@ namespace Repairguin
     /// </summary>
     public partial class ConfirmCloseWindow : Window
     {
+        // default dialog window
         public ConfirmCloseWindow()
         {
             InitializeComponent();
+        }
+
+        // custom dialog window
+        public ConfirmCloseWindow(string title, string message, bool okBtn, bool inf)
+        {
+            InitializeComponent();
+
+            TitleTextBox.Text = title;
+            MessageTextBox.Text = message;
+
+            if (okBtn)
+            {
+                ExtBtn.Visibility = Visibility.Collapsed;
+                CancelBtn.Content = "OK";
+            }
+            if (inf)
+                IconInf.Foreground = Brushes.OrangeRed;
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
@@ -36,7 +54,6 @@ namespace Repairguin
 
         private void Card_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (e.ChangedButton == MouseButton.Left)
                 this.DragMove();
         }
     }
