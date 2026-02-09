@@ -21,6 +21,7 @@ namespace Repairguin
     /// </summary>
     public partial class ConfirmCloseWindow : Window
     {
+        // icon types for message
         public enum IconType
         {
             Information,
@@ -29,70 +30,72 @@ namespace Repairguin
             Progress
         }
 
+        // count and type of buttons
         public enum ButtonType
         {
             Ok,
             OkCancel,
-            CancelExit,
             NoButton
         }
 
-        public ConfirmCloseWindow(string title, string message, IconType iconType, ButtonType buttonType, bool dragPanel)
+        // create message
+        public ConfirmCloseWindow(string title, string message, IconType iconType, ButtonType buttonType, bool dragPanel, Window owner)
         {
             InitializeComponent();
-
             TitleTextBox.Text = title;
             MessageTextBox.Text = message;
 
+            // icon type and color
             switch (iconType)
             {
-                case IconType.Information:
+                case IconType.Information: // for information message
                     IconInf.Kind = MaterialDesignThemes.Wpf.PackIconKind.InfoCircleOutline;
-                    IconInf.Foreground = Brushes.Blue;
+                    IconInf.Foreground = Brushes.RoyalBlue;
                     break;
-                case IconType.Error:
+                case IconType.Error: // for error message
                     IconInf.Kind = MaterialDesignThemes.Wpf.PackIconKind.ErrorOutline;
                     IconInf.Foreground = Brushes.Red;
                     break;
-                case IconType.Question:
+                case IconType.Question: // for question message
                     IconInf.Kind = MaterialDesignThemes.Wpf.PackIconKind.QuestionMarkCircleOutline;
                     IconInf.Foreground = Brushes.Gray;
                     break;
-                case IconType.Progress:
+                case IconType.Progress: // for download message
                     IconInf.Kind = MaterialDesignThemes.Wpf.PackIconKind.ProgressDownload;
                     IconInf.Foreground = Brushes.Gray;
                     break;
             }
 
+            // buttons
             switch (buttonType)
             {
-                case ButtonType.Ok:
+                case ButtonType.Ok: // one OK btn
                     ConfirmBtn.Content = "ОК";
                     CancelBtn.Visibility = Visibility.Collapsed;
                     break;
-                case ButtonType.OkCancel:
+                case ButtonType.OkCancel: // OK and Cancel btns
                     ConfirmBtn.Content = "ОК";
                     CancelBtn.Content = "Отмена";
                     break;
-                case ButtonType.CancelExit:
-                    ConfirmBtn.Content = "Отмена";
-                    CancelBtn.Content = "Выйти";
-                    break;
-                case ButtonType.NoButton:
+                case ButtonType.NoButton: // no buttons
                     ConfirmBtn.Visibility = Visibility.Collapsed;
                     CancelBtn.Visibility = Visibility.Collapsed;
                     break;
             }
 
-            if (!dragPanel)
+            if (!dragPanel) // collapse drag panel
                 DragPanel.Visibility = Visibility.Collapsed;
+
+            Owner = owner; // window where dialog will appear
         }
 
+        // result of click Cancel btn
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = false;
         }
 
+        // result of click OK btn
         private void Confirm_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = true;
@@ -100,7 +103,7 @@ namespace Repairguin
 
         private void Card_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-                this.DragMove();
+            this.DragMove();
         }
     }
 }

@@ -92,6 +92,7 @@
     <Compile Include="Clients.cs">
       <DependentUpon>RepairguinModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="DIalogBuilder.cs" />
     <Compile Include="Estimates.cs">
       <DependentUpon>RepairguinModel.tt</DependentUpon>
     </Compile>

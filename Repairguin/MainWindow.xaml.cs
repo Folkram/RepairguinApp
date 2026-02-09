@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using static Repairguin.ConfirmCloseWindow;
 
 namespace Repairguin
 {
@@ -30,21 +31,29 @@ namespace Repairguin
 
         private void ExitBtn_Click(object sender, RoutedEventArgs e)
         {
-            this.Opacity = 0.5;
-            ConfirmCloseWindow confirm = new ConfirmCloseWindow("Выход из системы", "Вы действительно хотите выйти?", ConfirmCloseWindow.IconType.Question, ConfirmCloseWindow.ButtonType.CancelExit, true);
-            confirm.Owner = this; // binding to current window
+            this.Opacity = 0.5; // blackout active window
+            // create exit message
+            ConfirmCloseWindow dialog = new DIalogBuilder()
+                .SetTitle("Выход из системы")
+                .SetMessage("Вы действительно хотите выйти?")
+                .SetIcon(IconType.Question)
+                .WithButtons(ButtonType.OkCancel)
+                .Build();
 
-            if (confirm.ShowDialog() == true) 
+            // if click OK -> close window
+            if (dialog.ShowDialog() == true) 
                 this.Close();
             else 
-                this.Opacity = 1.0;
+                this.Opacity = 1.0; // back to normal
         }
 
         private void ReturnBtn_Click(object sender, RoutedEventArgs e)
         {
-            MainFrame.GoBack();
+            MainFrame.GoBack(); // go to previous page
         }
 
+        // check for previous page
+        // show and hide return btn
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
             if (MainFrame.CanGoBack)
