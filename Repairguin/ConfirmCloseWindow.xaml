@@ -8,17 +8,17 @@
 
     <materialDesign:Card UniformCornerRadius="10" Padding="10, 5, 10, 10">
         <StackPanel>
-            <Border Background="#FFEBEBEB" MouseLeftButtonDown="Card_MouseLeftButtonDown" Margin="-5, 0, -5, 5" Height="30" CornerRadius="5">
+            <Border x:Name="DragPanel" Background="#FFEBEBEB" MouseLeftButtonDown="Card_MouseLeftButtonDown" Margin="-5, 0, -5, 5" Height="30" CornerRadius="5">
                 <materialDesign:PackIcon Kind="DragVariant" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.2"/>
             </Border>
             
-            <materialDesign:PackIcon x:Name="IconInf" Kind="AlertCircleOutline" Foreground="Red" Width="40" Height="40" HorizontalAlignment="Center"/>
-            <TextBlock x:Name="TitleTextBox" Text="Выход из системы" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" Margin="0,10"/>
-            <TextBlock x:Name="MessageTextBox" Text="Вы уверены, что хотите закрыть окно?" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+            <materialDesign:PackIcon x:Name="IconInf" Width="40" Height="40" HorizontalAlignment="Center" Margin="0, 10, 0, 0"/>
+            <TextBlock x:Name="TitleTextBox" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" Margin="0,10"/>
+            <TextBlock x:Name="MessageTextBox" Margin="0,0,0,20" HorizontalAlignment="Center"/>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button Content="ОТМЕНА" x:Name="CancelBtn" IsCancel="True" Click="Cancel_Click" Style="{StaticResource MaterialDesignFlatButton}"/>
-                <Button Content="ВЫЙТИ" x:Name="ExtBtn" Click="Confirm_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="Red" Foreground="White" Margin="10, 0, 0, 0" IsDefault="True"/>
+                <Button x:Name="ConfirmBtn" IsCancel="True" Click="Confirm_Click" Style="{StaticResource MaterialDesignFlatButton}"/>
+                <Button x:Name="CancelBtn" Click="Cancel_Click" Style="{StaticResource MaterialDesignRaisedButton}" Margin="10, 0, 0, 0" Foreground="White" IsDefault="True"/>
             </StackPanel>
         </StackPanel>
     </materialDesign:Card>

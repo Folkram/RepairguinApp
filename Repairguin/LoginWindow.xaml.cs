@@ -19,35 +19,51 @@ namespace Repairguin
     /// </summary>
     public partial class LoginWindow : Window
     {
+        private bool FirstTry {  get; set; }
+        private Users LoginUser {  get; set; }
         private string Login {  get; set; }
         private string Password { get; set; }
 
         public LoginWindow()
         {
             InitializeComponent();
+            FirstTry = true;
         }
 
         private void LoginBtn_Click(object sender, RoutedEventArgs e)
-        {
+        {                
+
             Login = LoginTextBox.Text;
             Password = PasswordBox.Password;
 
             try
             {
-                // search for a record by login
-                Users loginUser = RepairguinEntities.GetContext().Users.Where(u => u.Login == Login).FirstOrDefault();
+                if (FirstTry)
+                {
+                    ConfirmCloseWindow loadingDB = new ConfirmCloseWindow("Подключение к базе данных...", "Первое подключение может занять несколько секунд", ConfirmCloseWindow.IconType.Progress, ConfirmCloseWindow.ButtonType.NoButton, false)
+                    {
+                        Owner = this
+                    };
+                    this.Opacity = 0.5;
+                    loadingDB.Show();
+                    // search for a record by login
+                    LoginUser = RepairguinEntities.GetContext().Users.Where(u => u.Login == Login).FirstOrDefault();
+                    loadingDB.Close();
+                    this.Opacity = 1;
+                    FirstTry = false;
+                }
 
                 // password verification (if no record is found => null)
-                if (loginUser != null && BCrypt.Net.BCrypt.Verify(Password, loginUser.PasswordHash))
+                if (LoginUser != null && BCrypt.Net.BCrypt.Verify(Password, LoginUser.PasswordHash))
                 {
                     // display a dialog window
                     this.Opacity = 0.5;
-                    ConfirmCloseWindow confirm = new ConfirmCloseWindow("Успех", $"Добро пожаловать, {loginUser.Login}", true, true)
+                    ConfirmCloseWindow confirm = new ConfirmCloseWindow("Успех", $"Добро пожаловать, {LoginUser.Login}", ConfirmCloseWindow.IconType.Information, ConfirmCloseWindow.ButtonType.Ok, true)
                     {
                         Owner = this
                     };
 
-                    if (confirm.ShowDialog() == false)
+                    if (confirm.ShowDialog() == true)
                     {
                         MainWindow mainWindow = new MainWindow();
                         mainWindow.Show();
@@ -57,12 +73,12 @@ namespace Repairguin
                 else
                 {
                     this.Opacity = 0.5;
-                    ConfirmCloseWindow confirm = new ConfirmCloseWindow("Ошибка", "Ошибка в логине или пароле", true, false)
+                    ConfirmCloseWindow confirm = new ConfirmCloseWindow("Ошибка", "Ошибка в логине или пароле", ConfirmCloseWindow.IconType.Error, ConfirmCloseWindow.ButtonType.Ok, true)
                     {
                         Owner = this
                     };
 
-                    if (confirm.ShowDialog() == false)
+                    if (confirm.ShowDialog() == true)
                         this.Opacity = 1.0;
                 }
             }

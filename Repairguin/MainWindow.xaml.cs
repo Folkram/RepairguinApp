@@ -31,7 +31,7 @@ namespace Repairguin
         private void ExitBtn_Click(object sender, RoutedEventArgs e)
         {
             this.Opacity = 0.5;
-            ConfirmCloseWindow confirm = new ConfirmCloseWindow();
+            ConfirmCloseWindow confirm = new ConfirmCloseWindow("Выход из системы", "Вы действительно хотите выйти?", ConfirmCloseWindow.IconType.Question, ConfirmCloseWindow.ButtonType.CancelExit, true);
             confirm.Owner = this; // binding to current window
 
             if (confirm.ShowDialog() == true) 
