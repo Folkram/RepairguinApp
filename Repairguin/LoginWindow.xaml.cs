@@ -22,6 +22,7 @@ namespace Repairguin
     {
         private bool FirstTry {  get; set; } // first attempt to connect to database
         private Users LoginUser {  get; set; } // user entry from database
+        private ConfirmCloseWindow LoadingDB { get; set; } // message at first database connection
         private string Login {  get; set; } // input login
         private string Password { get; set; } // input password
 
@@ -31,7 +32,8 @@ namespace Repairguin
             FirstTry = true;
         }
 
-        private void LoginBtn_Click(object sender, RoutedEventArgs e)
+        // check input data and find entry
+        private async void LoginBtn_Click(object sender, RoutedEventArgs e)
         {          
             // get input data
             Login = LoginTextBox.Text;
@@ -40,34 +42,38 @@ namespace Repairguin
             // try to connect to database
             try
             {
+                // message
                 if (FirstTry)
                 {
                     // create message at first database connection
-                    ConfirmCloseWindow loadingDB = new DIalogBuilder()
+                    LoadingDB = new DIalogBuilder()
                         .SetTitle("Подключение к базе данных...")
                         .SetMessage("Первое подключение может занять несколько секунд")
                         .SetIcon(IconType.Progress)
-                        .ShowDragPanel(false)
                         .WithButtons(ButtonType.NoButton)
                         .OwnerWindow(this)
                         .Build();
 
                     this.Opacity = 0.5; // blackout active window
-                    loadingDB.Show();
-                    // search for records by user login
-                    // if login not found -> null
-                    LoginUser = RepairguinEntities.GetContext().Users.Where(u => u.Login == Login).FirstOrDefault();
-
-                    loadingDB.Close();
-                    this.Opacity = 1; // back to normal
-
+                    LoadingDB.Show();
                     FirstTry = false;
                 }
-                else
+
+                bool isAuthenticated = await Task.Run(() =>
+                {
+                    // search for entry by user login
+                    // if entry by login not found -> null
                     LoginUser = RepairguinEntities.GetContext().Users.Where(u => u.Login == Login).FirstOrDefault();
+                    System.Threading.Thread.Sleep(500); // 0.5 s delay 
+
+                    return true;
+                });
+
+                LoadingDB.Close();
+                this.Opacity = 1; // back to normal
 
                 // password verification
-                if (LoginUser != null && BCrypt.Net.BCrypt.Verify(Password, LoginUser.PasswordHash))
+                if (true && LoginUser != null && BCrypt.Net.BCrypt.Verify(Password, LoginUser.PasswordHash))
                 {
                     // create successful message
                     ConfirmCloseWindow message = new DIalogBuilder() 
