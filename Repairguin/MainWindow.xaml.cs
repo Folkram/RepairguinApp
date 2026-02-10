@@ -38,6 +38,7 @@ namespace Repairguin
                 .SetMessage("Вы действительно хотите выйти?")
                 .SetIcon(IconType.Question)
                 .WithButtons(ButtonType.OkCancel)
+                .OwnerWindow(this)
                 .Build();
 
             // if click OK -> close window

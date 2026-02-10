@@ -50,7 +50,6 @@ namespace Repairguin
             {
                 case IconType.Information: // for information message
                     IconInf.Kind = MaterialDesignThemes.Wpf.PackIconKind.InfoCircleOutline;
-                    IconInf.Foreground = Brushes.RoyalBlue;
                     break;
                 case IconType.Error: // for error message
                     IconInf.Kind = MaterialDesignThemes.Wpf.PackIconKind.ErrorOutline;
@@ -58,11 +57,9 @@ namespace Repairguin
                     break;
                 case IconType.Question: // for question message
                     IconInf.Kind = MaterialDesignThemes.Wpf.PackIconKind.QuestionMarkCircleOutline;
-                    IconInf.Foreground = Brushes.Gray;
                     break;
                 case IconType.Progress: // for download message
                     IconInf.Kind = MaterialDesignThemes.Wpf.PackIconKind.ProgressDownload;
-                    IconInf.Foreground = Brushes.Gray;
                     break;
             }
 

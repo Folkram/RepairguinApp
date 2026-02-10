@@ -13,14 +13,14 @@
                 <materialDesign:PackIcon Kind="DragVariant" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.2"/>
             </Border>
             
-            <materialDesign:PackIcon x:Name="IconInf" Width="40" Height="40" HorizontalAlignment="Center" Margin="0, 10, 0, 0"/>
+            <materialDesign:PackIcon x:Name="IconInf" Width="40" Height="40" Foreground="Gray" HorizontalAlignment="Center" Margin="0, 10, 0, 0"/>
             <TextBlock x:Name="TitleTextBox" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" Margin="0,10"/>
             <TextBlock x:Name="MessageTextBox" Margin="0,0,0,20" HorizontalAlignment="Center"/>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button x:Name="ConfirmBtn" IsCancel="True" Click="Confirm_Click" Style="{StaticResource MaterialDesignFlatButton}"/>
+                <Button x:Name="ConfirmBtn" IsDefault="True" Click="Confirm_Click" Style="{StaticResource MaterialDesignFlatButton}"/>
                 <Button x:Name="CancelBtn" Click="Cancel_Click" Style="{StaticResource MaterialDesignRaisedButton}" 
-                        Margin="10, 0, 0, 0" Foreground="White" IsDefault="True"/>
+                        Margin="10, 0, 0, 0" Foreground="White" IsCancel="True"/>
             </StackPanel>
         </StackPanel>
     </materialDesign:Card>
